@@ -1,5 +1,14 @@
 # APIShield
 
+<p align="center">
+  <a href="https://apishield-web.onrender.com"><strong>Open Live APIShield Dashboard</strong></a>
+  ·
+  <a href="https://apishield-api-9fl6.onrender.com/api/v1/health">API Health</a>
+</p>
+
+**Live application:** https://apishield-web.onrender.com  
+**Backend API:** https://apishield-api-9fl6.onrender.com
+
 APIShield is a Java-based API security assessment platform for **authorised testing only**.
 
 ## Features
