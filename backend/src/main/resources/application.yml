@@ -1,6 +1,13 @@
 spring:
   application:
     name: apishield-api
+  datasource:
+    url: ${JDBC_DATABASE_URL:jdbc:postgresql://localhost:5432/apishield}
+    username: ${DB_USER:apishield}
+    password: ${DB_PASSWORD:apishield}
+  sql:
+    init:
+      mode: always
 server:
   port: ${PORT:8080}
 management:
