@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1")
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "${API_CORS_ORIGIN:http://localhost:5173}")
 public class AssessmentController {
   private final JdbcTemplate db;
   public AssessmentController(JdbcTemplate db) { this.db = db; }
@@ -88,7 +88,7 @@ public class AssessmentController {
       if(host.equalsIgnoreCase("localhost") || host.endsWith(".localhost") || isIpLiteral(host)) throw new IllegalArgumentException("Local and IP-literal targets are blocked. Use a public DNS hostname.");
       for(InetAddress a:InetAddress.getAllByName(host)) if(!isPublic(a)) throw new IllegalArgumentException("Target resolves to a private, local, or reserved address and is blocked.");
       int port=u.getPort(); if(port!=-1 && port!=443) throw new IllegalArgumentException("Only the standard HTTPS port 443 is accepted.");
-      return new URI("https",null,host,-1,u.getRawPath().isEmpty()?"/":u.getRawPath(),u.getRawQuery(),null);
+      String path = u.getRawPath();\n      return new URI("https",null,host,-1,(path == null || path.isEmpty())?"/":path,u.getRawQuery(),null);
     } catch(IllegalArgumentException e) { throw e; }
       catch(Exception e) { throw new IllegalArgumentException("Target URL or DNS could not be validated."); }
   }
